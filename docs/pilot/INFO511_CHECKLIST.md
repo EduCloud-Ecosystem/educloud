@@ -4,6 +4,10 @@ Updated November 18, 2026. The first deliverable is a student starter for the NH
 
 Use this page to decide what to build next under [EduCloud #56](https://github.com/EduCloud-Ecosystem/educloud/issues/56). The [student-release specification](../specs/classroom-student-release-v1.md) defines acceptance. The [reviewed readiness record](../../pilot/readiness.json) records release decisions. Current qualification covers local instructor testing. Student admission is closed.
 
+### December 1 handoff
+
+On November 24 an instructor tested the synthetic learner and instructor views on a disposable host. The saved notebook matched its published revision byte for byte, the receipt and instructor score matched that revision, and the operator confirmed both. The test made zero model requests. Worker deletion was verified. The [first-pilot plan](AI_FREE_FIRST_PILOT.md) uses an AI-free notebook and conceptual Math Inspector. This walkthrough covers submission and grading; class-size concurrency, campus identity and student admission still need their own evidence.
+
 ## Promising features and approaches
 
 | Priority | Learner experience | Evidence today | Smallest useful next step |
