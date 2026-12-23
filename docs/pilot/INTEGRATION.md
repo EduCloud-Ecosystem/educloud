@@ -112,6 +112,16 @@ peer kept working, saved notebook bytes survived, expired sessions stopped
 and cleanup left zero test containers, networks and volumes. Check the image
 disposal step separately. Record missing, skipped or failed checks as open.
 
+If the verifier stops before it can identify a resource or confirm cleanup,
+the operator must leave the release blocked. Retain the run URL, attempt,
+logs and any partial report. The job uses a fresh GitHub-hosted runner.
+Hand residual resource disposal to that runner's teardown, record cleanup
+as unverified and repeat on a fresh runner after diagnosis. Runner disposal
+alone cannot turn a failed check into a pass. Never reuse that environment
+or remove objects by name prefix. For a local reproduction, isolate the
+test host and reconcile exact resource identities and ownership before
+removing anything. Escalate ambiguous ownership to the host operator.
+
 The [standalone interruption check](https://github.com/EduCloud-Ecosystem/waypoint/actions/workflows/classroom-interruption.yml)
 also runs on relevant pushes to Waypoint main. This two-user synthetic check
 leaves hosted seat capacity, backup restoration and student admission as
