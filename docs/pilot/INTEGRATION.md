@@ -101,6 +101,22 @@ limits, known liabilities, rollback instructions and responsible operator. Reche
 current authority at activation. On failure, preserve learner work, refuse unsafe
 new actions, keep receipts/history readable, and expose the recovery state plainly.
 
+### Waypoint interruption recovery
+
+For each classroom release, run the [synthetic course rehearsal](https://github.com/EduCloud-Ecosystem/waypoint/actions/workflows/course-rehearsal.yml)
+on the candidate revision. Match the checked-out commit to the release record.
+Keep both the course report and the `synthetic-interruption-recovery` report.
+Require the course journey to pass and both Waypoint watchdogs to recover
+after Docker creates a notebook container and after it starts one. Verify the
+peer kept working, saved notebook bytes survived, expired sessions stopped
+and cleanup left zero test containers, networks and volumes. Check the image
+disposal step separately. Record missing, skipped or failed checks as open.
+
+The [standalone interruption check](https://github.com/EduCloud-Ecosystem/waypoint/actions/workflows/classroom-interruption.yml)
+also runs on relevant pushes to Waypoint main. This two-user synthetic check
+leaves hosted seat capacity, backup restoration and student admission as
+separate decisions.
+
 ## Automated maintenance
 
 The [maintenance guide](../development/MAINTENANCE.md) explains the offline protocol
